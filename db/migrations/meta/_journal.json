@@ -8,6 +8,13 @@
       "when": 1797046696676,
       "tag": "20261212033816_graceful_stingray",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797406747551,
+      "tag": "0001_groovy_champions",
+      "breakpoints": true
     }
   ]
 }

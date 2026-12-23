@@ -1,4 +1,4 @@
-import db from '../../../db'
+import { db } from 'void/db'
 import { ApiError } from '../http/errors'
 import { decodeCursor, encodeCursor } from '../http/pagination'
 import type { DbTransaction } from '../db/types'

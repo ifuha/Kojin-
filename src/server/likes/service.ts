@@ -1,4 +1,4 @@
-import db from '../../../db'
+import { db } from 'void/db'
 import { ApiError, isForeignKeyViolation } from '../http/errors'
 import {
   decodeCursor,

@@ -25,14 +25,15 @@ function toFollowUserItem(row: FollowUserRow): FollowUserItem {
 
 function toFollowPage(rows: FollowUserRow[], limit: number): FollowPage {
   const hasMore = rows.length > limit
-  const items = rows.slice(0, limit).map(toFollowUserItem)
-  const last = items.at(-1)
+  const pageRows = rows.slice(0, limit)
+  const items = pageRows.map(toFollowUserItem)
+  const last = pageRows.at(-1)
 
   return {
     items,
     next_cursor:
       hasMore && last
-        ? encodeCursor(new Date(last.created_at), last.follows_id)
+        ? encodeCursor(last.cursorCreatedAt, last.followsId)
         : null,
   }
 }

@@ -21,7 +21,7 @@ export type NotificationRow = {
   recipientId: string
   isRead: boolean
   readAt: Date | null
-  recipientCreatedAt: Date
+  cursorCreatedAt: string
 }
 
 export const notificationRepository = {
@@ -89,7 +89,7 @@ export const notificationRepository = {
 
     if (input.cursor) {
       conditions.push(
-        sql`(${notificationsRecipients.createdAt}, ${notificationsRecipients.recipientId}) < (${input.cursor.createdAt.toISOString()}::timestamptz, ${input.cursor.id}::uuid)`,
+        sql`(${notificationsRecipients.createdAt}, ${notificationsRecipients.recipientId}) < (${input.cursor.createdAt}::timestamptz, ${input.cursor.id}::uuid)`,
       )
     }
 
@@ -108,7 +108,7 @@ export const notificationRepository = {
         recipientId: notificationsRecipients.recipientId,
         isRead: notificationsRecipients.isRead,
         readAt: notificationsRecipients.readAt,
-        recipientCreatedAt: notificationsRecipients.createdAt,
+        cursorCreatedAt: sql<string>`to_char(${notificationsRecipients.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(notificationsRecipients)
       .innerJoin(

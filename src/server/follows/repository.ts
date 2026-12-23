@@ -11,6 +11,7 @@ export type FollowUserRow = {
   userName: string
   profile: string | null
   avatarUrl: string | null
+  cursorCreatedAt: string
 }
 
 export const followRepository = {
@@ -95,7 +96,7 @@ export const followRepository = {
 
     if (cursor) {
       conditions.push(
-        sql`(${follows.createdAt}, ${follows.followsId}) < (${cursor.createdAt.toISOString()}::timestamptz, ${cursor.id}::uuid)`,
+        sql`(${follows.createdAt}, ${follows.followsId}) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)`,
       )
     }
 
@@ -107,6 +108,7 @@ export const followRepository = {
         userName: users.userName,
         profile: users.profile,
         avatarUrl: users.avatarUrl,
+        cursorCreatedAt: sql<string>`to_char(${follows.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(follows)
       .innerJoin(users, eq(users.userId, follows.followerId))
@@ -125,7 +127,7 @@ export const followRepository = {
 
     if (cursor) {
       conditions.push(
-        sql`(${follows.createdAt}, ${follows.followsId}) < (${cursor.createdAt.toISOString()}::timestamptz, ${cursor.id}::uuid)`,
+        sql`(${follows.createdAt}, ${follows.followsId}) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)`,
       )
     }
 
@@ -137,6 +139,7 @@ export const followRepository = {
         userName: users.userName,
         profile: users.profile,
         avatarUrl: users.avatarUrl,
+        cursorCreatedAt: sql<string>`to_char(${follows.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(follows)
       .innerJoin(users, eq(users.userId, follows.followedId))

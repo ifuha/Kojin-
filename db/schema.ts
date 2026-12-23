@@ -259,3 +259,5 @@ export type NotificationRecipient =
 
 export type NewNotificationRecipient =
   typeof notificationsRecipients.$inferInsert
+
+export * from './auth-schema'

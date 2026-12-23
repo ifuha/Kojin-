@@ -8,6 +8,7 @@ import {
   boolean,
   uniqueIndex,
   index,
+  integer,
   check,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
@@ -154,12 +155,26 @@ export const comments = pgTable(
 
     line: text('line').notNull(),
 
+    targetLine: integer('target_line').notNull(),
+
     createdAt: timestamp('created_at', {
       withTimezone: true,
     }).notNull().defaultNow(),
   },
   (table) => [
     index('comments_post_id_idx').on(table.postId),
+
+    index('comments_post_id_created_at_idx').on(
+      table.postId,
+      table.createdAt.desc(),
+      table.commentId.desc(),
+    ),
+
+    index('comments_user_id_created_at_idx').on(
+      table.userId,
+      table.createdAt.desc(),
+      table.commentId.desc(),
+    ),
   ],
 )
 

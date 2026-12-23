@@ -1,0 +1,2 @@
+CREATE INDEX "comments_post_id_created_at_idx" ON "comments" USING btree ("post_id","created_at" DESC NULLS LAST,"comment_id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "comments_user_id_created_at_idx" ON "comments" USING btree ("user_id","created_at" DESC NULLS LAST,"comment_id" DESC NULLS LAST);

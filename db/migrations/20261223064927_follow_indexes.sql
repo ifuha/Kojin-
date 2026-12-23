@@ -1,0 +1,2 @@
+CREATE INDEX "follows_followed_id_created_at_idx" ON "follows" USING btree ("followed_id","created_at" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "follows_follower_id_created_at_idx" ON "follows" USING btree ("follower_id","created_at" DESC NULLS LAST);

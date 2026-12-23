@@ -54,6 +54,16 @@ export const follows = pgTable(
     uniqueIndex('follows_follower_followed_unique')
       .on(table.followerId, table.followedId),
 
+    index('follows_followed_id_created_at_idx').on(
+      table.followedId,
+      table.createdAt.desc(),
+    ),
+
+    index('follows_follower_id_created_at_idx').on(
+      table.followerId,
+      table.createdAt.desc(),
+    ),
+
     check(
       'follows_no_self_follow',
       sql`${table.followerId} <> ${table.followedId}`,
@@ -117,6 +127,12 @@ export const likes = pgTable(
   (table) => [
     uniqueIndex('likes_post_user_unique')
       .on(table.postId, table.userId),
+
+    index('likes_post_id_created_at_idx')
+      .on(table.postId, table.createdAt.desc(), table.likeId.desc()),
+
+    index('likes_user_id_created_at_idx')
+      .on(table.userId, table.createdAt.desc(), table.likeId.desc()),
   ],
 )
 

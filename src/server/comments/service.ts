@@ -1,4 +1,4 @@
-import db from '../../../db'
+import { db } from 'void/db'
 import type { DbExecutor } from '../db/types'
 import { ApiError, isForeignKeyViolation } from '../http/errors'
 import {

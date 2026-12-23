@@ -197,22 +197,30 @@ export const notificationRepository = {
     return recipient ?? null
   },
 
-  async markAsRead(
+  async updateReadStatus(
     tx: DbTransaction,
     userId: string,
     notificationId: string,
+    isRead: boolean,
   ): Promise<void> {
     await tx
       .update(notificationsRecipients)
-      .set({
-        isRead: true,
-        readAt: sql`coalesce(${notificationsRecipients.readAt}, now())`,
-      })
+      .set(
+        isRead
+          ? {
+              isRead: true,
+              readAt: sql`coalesce(${notificationsRecipients.readAt}, now())`,
+            }
+          : {
+              isRead: false,
+              readAt: null,
+            },
+      )
       .where(
         and(
           eq(notificationsRecipients.userId, userId),
           eq(notificationsRecipients.notificationId, notificationId),
-          eq(notificationsRecipients.isRead, false),
+          eq(notificationsRecipients.isRead, !isRead),
         ),
       )
   },

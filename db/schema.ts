@@ -247,6 +247,19 @@ export const notificationsRecipients = pgTable(
 
     index('notification_recipients_user_id_idx')
       .on(table.userId),
+
+    index('notification_recipients_user_created_at_idx').on(
+      table.userId,
+      table.createdAt.desc(),
+      table.recipientId.desc(),
+    ),
+
+    index('notification_recipients_user_is_read_created_at_idx').on(
+      table.userId,
+      table.isRead,
+      table.createdAt.desc(),
+      table.recipientId.desc(),
+    ),
   ],
 )
 

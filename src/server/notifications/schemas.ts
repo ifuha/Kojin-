@@ -17,6 +17,10 @@ export const notificationListQuerySchema = cursorQuerySchema.extend({
     .optional(),
 })
 
+export const updateNotificationBodySchema = z.object({
+  is_read: z.boolean(),
+})
+
 export const notificationItemSchema = z.object({
   notification_id: idSchema,
   type: notificationTypeSchema,
@@ -45,5 +49,8 @@ export type NotificationTargetType = z.infer<
   typeof notificationTargetTypeSchema
 >
 export type NotificationListQuery = z.infer<typeof notificationListQuerySchema>
+export type UpdateNotificationBody = z.infer<
+  typeof updateNotificationBodySchema
+>
 export type NotificationItem = z.infer<typeof notificationItemSchema>
 export type NotificationPage = z.infer<typeof notificationPageSchema>

@@ -50,6 +50,13 @@
       "when": 1798010627010,
       "tag": "20261223072347_cloudy_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798011998241,
+      "tag": "20261223074638_regular_energizer",
+      "breakpoints": true
     }
   ]
 }

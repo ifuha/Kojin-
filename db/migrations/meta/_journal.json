@@ -22,6 +22,13 @@
       "when": 1798004246485,
       "tag": "20261223053726_google_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798008551382,
+      "tag": "20261223064927_follow_indexes",
+      "breakpoints": true
     }
   ]
 }

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiCommentsCommentIdRouteImport } from './routes/api/comments/$commentId'
+import { Route as ApiPostsPostIdCommentsRouteImport } from './routes/api/posts/$postId/comments'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +24,56 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCommentsCommentIdRoute = ApiCommentsCommentIdRouteImport.update({
+  id: '/api/comments/$commentId',
+  path: '/api/comments/$commentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPostsPostIdCommentsRoute = ApiPostsPostIdCommentsRouteImport.update({
+  id: '/api/posts/$postId/comments',
+  path: '/api/posts/$postId/comments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    '/' | '/about' | '/api/comments/$commentId' | '/api/posts/$postId/comments'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    '/' | '/about' | '/api/comments/$commentId' | '/api/posts/$postId/comments'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/api/comments/$commentId'
+    | '/api/posts/$postId/comments'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApiCommentsCommentIdRoute: typeof ApiCommentsCommentIdRoute
+  ApiPostsPostIdCommentsRoute: typeof ApiPostsPostIdCommentsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +92,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/comments/$commentId': {
+      id: '/api/comments/$commentId'
+      path: '/api/comments/$commentId'
+      fullPath: '/api/comments/$commentId'
+      preLoaderRoute: typeof ApiCommentsCommentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/posts/$postId/comments': {
+      id: '/api/posts/$postId/comments'
+      path: '/api/posts/$postId/comments'
+      fullPath: '/api/posts/$postId/comments'
+      preLoaderRoute: typeof ApiPostsPostIdCommentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApiCommentsCommentIdRoute: ApiCommentsCommentIdRoute,
+  ApiPostsPostIdCommentsRoute: ApiPostsPostIdCommentsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

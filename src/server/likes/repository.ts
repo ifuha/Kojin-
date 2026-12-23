@@ -11,6 +11,7 @@ export type LikeUserRow = {
   userName: string
   profile: string | null
   avatarUrl: string | null
+  cursorCreatedAt: string
 }
 
 export type LikedPostRow = {
@@ -26,6 +27,7 @@ export type LikedPostRow = {
   authorProfile: string | null
   authorAvatarUrl: string | null
   likeCount: number
+  cursorCreatedAt: string
 }
 
 export const likeRepository = {
@@ -90,7 +92,7 @@ export const likeRepository = {
 
     if (cursor) {
       conditions.push(
-        sql`(${likes.createdAt}, ${likes.likeId}) < (${cursor.createdAt.toISOString()}::timestamptz, ${cursor.id}::uuid)`,
+        sql`(${likes.createdAt}, ${likes.likeId}) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)`,
       )
     }
 
@@ -102,6 +104,7 @@ export const likeRepository = {
         userName: users.userName,
         profile: users.profile,
         avatarUrl: users.avatarUrl,
+        cursorCreatedAt: sql<string>`to_char(${likes.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(likes)
       .innerJoin(users, eq(users.userId, likes.userId))
@@ -120,7 +123,7 @@ export const likeRepository = {
 
     if (cursor) {
       conditions.push(
-        sql`(${likes.createdAt}, ${likes.likeId}) < (${cursor.createdAt.toISOString()}::timestamptz, ${cursor.id}::uuid)`,
+        sql`(${likes.createdAt}, ${likes.likeId}) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)`,
       )
     }
 
@@ -142,6 +145,7 @@ export const likeRepository = {
           from "likes" "post_likes"
           where "post_likes"."post_id" = ${posts.postId}
         )`,
+        cursorCreatedAt: sql<string>`to_char(${likes.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(likes)
       .innerJoin(posts, eq(posts.postId, likes.postId))

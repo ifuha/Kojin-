@@ -10,7 +10,7 @@ export const cursorQuerySchema = z.object({
 export type CursorQuery = z.infer<typeof cursorQuerySchema>
 
 export type Cursor = {
-  createdAt: Date
+  createdAt: string
   id: string
 }
 
@@ -27,7 +27,7 @@ export function decodeCursor(cursor: string | undefined): Cursor | null {
     const payload = cursorPayloadSchema.parse(JSON.parse(json))
 
     return {
-      createdAt: new Date(payload.created_at),
+      createdAt: payload.created_at,
       id: payload.id,
     }
   } catch {
@@ -35,10 +35,11 @@ export function decodeCursor(cursor: string | undefined): Cursor | null {
   }
 }
 
-export function encodeCursor(createdAt: Date, id: string): string {
+export function encodeCursor(createdAt: Date | string, id: string): string {
   return Buffer.from(
     JSON.stringify({
-      created_at: createdAt.toISOString(),
+      created_at:
+        typeof createdAt === 'string' ? createdAt : createdAt.toISOString(),
       id,
     }),
     'utf8',

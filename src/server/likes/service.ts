@@ -36,14 +36,15 @@ function toLikeUserItem(row: LikeUserRow): LikeUserItem {
 
 function toLikePage(rows: LikeUserRow[], limit: number): LikePage {
   const hasMore = rows.length > limit
-  const items = rows.slice(0, limit).map(toLikeUserItem)
-  const last = items.at(-1)
+  const pageRows = rows.slice(0, limit)
+  const items = pageRows.map(toLikeUserItem)
+  const last = pageRows.at(-1)
 
   return {
     items,
     next_cursor:
       hasMore && last
-        ? encodeCursor(new Date(last.created_at), last.like_id)
+        ? encodeCursor(last.cursorCreatedAt, last.likeId)
         : null,
   }
 }
@@ -84,7 +85,7 @@ function toLikedPostPage(
     items,
     next_cursor:
       hasMore && last
-        ? encodeCursor(last.likedAt, last.likeId)
+        ? encodeCursor(last.cursorCreatedAt, last.likeId)
         : null,
   }
 }

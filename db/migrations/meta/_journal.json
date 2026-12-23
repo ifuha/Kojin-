@@ -29,6 +29,13 @@
       "when": 1798008551382,
       "tag": "20261223064927_follow_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798008680479,
+      "tag": "20261223065125_like_indexes",
+      "breakpoints": true
     }
   ]
 }

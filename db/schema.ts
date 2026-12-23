@@ -126,6 +126,12 @@ export const likes = pgTable(
   (table) => [
     uniqueIndex('likes_post_user_unique')
       .on(table.postId, table.userId),
+
+    index('likes_post_id_created_at_idx')
+      .on(table.postId, table.createdAt.desc(), table.likeId.desc()),
+
+    index('likes_user_id_created_at_idx')
+      .on(table.userId, table.createdAt.desc(), table.likeId.desc()),
   ],
 )
 

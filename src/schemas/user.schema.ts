@@ -22,3 +22,9 @@ export const updateUserSchema = userSchema
 export type User = z.infer<typeof userSchema>
 export type CreateUser = z.infer<typeof createUserSchema>
 export type UpdateUser = z.infer<typeof updateUserSchema>
+
+export const profileUpdateSchema = z.strictObject({
+  user_name: z.string().trim().min(1).optional(),
+  profile: z.string().nullable().optional(),
+  avatar_url: z.url({ protocol: /^https?$/ }).nullable().optional(),
+}).refine((value) => Object.keys(value).length > 0)

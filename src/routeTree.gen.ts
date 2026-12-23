@@ -11,11 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiMeRouteImport } from './routes/api/me'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
-import { Route as ApiCommentsCommentIdRouteImport } from './routes/api/comments/$commentId'
+import { Route as ApiUsersUserIdRouteImport } from './routes/api/users/$userId'
 import { Route as ApiAuthGoogleIndexRouteImport } from './routes/api/auth/google/index'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api/auth/google/callback'
-import { Route as ApiPostsPostIdCommentsRouteImport } from './routes/api/posts/$postId/comments'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,14 +27,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMeRoute = ApiMeRouteImport.update({
+  id: '/api/me',
+  path: '/api/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
   id: '/api/auth/logout',
   path: '/api/auth/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiCommentsCommentIdRoute = ApiCommentsCommentIdRouteImport.update({
-  id: '/api/comments/$commentId',
-  path: '/api/comments/$commentId',
+const ApiUsersUserIdRoute = ApiUsersUserIdRouteImport.update({
+  id: '/api/users/$userId',
+  path: '/api/users/$userId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthGoogleIndexRoute = ApiAuthGoogleIndexRouteImport.update({
@@ -47,38 +52,33 @@ const ApiAuthGoogleCallbackRoute = ApiAuthGoogleCallbackRouteImport.update({
   path: '/api/auth/google/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPostsPostIdCommentsRoute = ApiPostsPostIdCommentsRouteImport.update({
-  id: '/api/posts/$postId/comments',
-  path: '/api/posts/$postId/comments',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
   '/api/auth/google': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRouteTypes {
@@ -86,38 +86,38 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/api/me'
     | '/api/auth/logout'
-    | '/api/comments/$commentId'
+    | '/api/users/$userId'
     | '/api/auth/google/callback'
-    | '/api/posts/$postId/comments'
     | '/api/auth/google/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/api/me'
     | '/api/auth/logout'
-    | '/api/comments/$commentId'
+    | '/api/users/$userId'
     | '/api/auth/google/callback'
-    | '/api/posts/$postId/comments'
     | '/api/auth/google'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/api/me'
     | '/api/auth/logout'
-    | '/api/comments/$commentId'
+    | '/api/users/$userId'
     | '/api/auth/google/callback'
-    | '/api/posts/$postId/comments'
     | '/api/auth/google/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApiMeRoute: typeof ApiMeRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
-  ApiCommentsCommentIdRoute: typeof ApiCommentsCommentIdRoute
+  ApiUsersUserIdRoute: typeof ApiUsersUserIdRoute
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
-  ApiPostsPostIdCommentsRoute: typeof ApiPostsPostIdCommentsRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
 }
 
@@ -137,6 +137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/me': {
+      id: '/api/me'
+      path: '/api/me'
+      fullPath: '/api/me'
+      preLoaderRoute: typeof ApiMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/logout': {
       id: '/api/auth/logout'
       path: '/api/auth/logout'
@@ -144,11 +151,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/comments/$commentId': {
-      id: '/api/comments/$commentId'
-      path: '/api/comments/$commentId'
-      fullPath: '/api/comments/$commentId'
-      preLoaderRoute: typeof ApiCommentsCommentIdRouteImport
+    '/api/users/$userId': {
+      id: '/api/users/$userId'
+      path: '/api/users/$userId'
+      fullPath: '/api/users/$userId'
+      preLoaderRoute: typeof ApiUsersUserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/google/': {
@@ -165,23 +172,16 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthGoogleCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/posts/$postId/comments': {
-      id: '/api/posts/$postId/comments'
-      path: '/api/posts/$postId/comments'
-      fullPath: '/api/posts/$postId/comments'
-      preLoaderRoute: typeof ApiPostsPostIdCommentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApiMeRoute: ApiMeRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
-  ApiCommentsCommentIdRoute: ApiCommentsCommentIdRoute,
+  ApiUsersUserIdRoute: ApiUsersUserIdRoute,
   ApiAuthGoogleCallbackRoute: ApiAuthGoogleCallbackRoute,
-  ApiPostsPostIdCommentsRoute: ApiPostsPostIdCommentsRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
 }
 export const routeTree = rootRouteImport

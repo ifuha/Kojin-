@@ -13,9 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiMeRouteImport } from './routes/api/me'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
+import { Route as ApiNotificationsIndexRouteImport } from './routes/api/notifications/index'
+import { Route as ApiNotificationsReadAllRouteImport } from './routes/api/notifications/read-all'
+import { Route as ApiNotificationsUnreadCountRouteImport } from './routes/api/notifications/unread-count'
 import { Route as ApiUsersUserIdRouteImport } from './routes/api/users/$userId'
 import { Route as ApiAuthGoogleIndexRouteImport } from './routes/api/auth/google/index'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api/auth/google/callback'
+import { Route as ApiNotificationsNotificationIdReadRouteImport } from './routes/api/notifications/$notificationId/read'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,6 +41,22 @@ const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
   path: '/api/auth/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNotificationsIndexRoute = ApiNotificationsIndexRouteImport.update({
+  id: '/api/notifications/',
+  path: '/api/notifications/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNotificationsReadAllRoute = ApiNotificationsReadAllRouteImport.update({
+  id: '/api/notifications/read-all',
+  path: '/api/notifications/read-all',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNotificationsUnreadCountRoute =
+  ApiNotificationsUnreadCountRouteImport.update({
+    id: '/api/notifications/unread-count',
+    path: '/api/notifications/unread-count',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiUsersUserIdRoute = ApiUsersUserIdRouteImport.update({
   id: '/api/users/$userId',
   path: '/api/users/$userId',
@@ -52,14 +72,24 @@ const ApiAuthGoogleCallbackRoute = ApiAuthGoogleCallbackRouteImport.update({
   path: '/api/auth/google/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNotificationsNotificationIdReadRoute =
+  ApiNotificationsNotificationIdReadRouteImport.update({
+    id: '/api/notifications/$notificationId/read',
+    path: '/api/notifications/$notificationId/read',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
+  '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
   '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/notifications/': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
+  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesByTo {
@@ -67,8 +97,12 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
+  '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
   '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/notifications': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
+  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
   '/api/auth/google': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesById {
@@ -77,8 +111,12 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
+  '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
   '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/notifications/': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
+  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRouteTypes {
@@ -88,8 +126,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/notifications/read-all'
+    | '/api/notifications/unread-count'
     | '/api/users/$userId'
+    | '/api/notifications/'
     | '/api/auth/google/callback'
+    | '/api/notifications/$notificationId/read'
     | '/api/auth/google/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,8 +139,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/notifications/read-all'
+    | '/api/notifications/unread-count'
     | '/api/users/$userId'
+    | '/api/notifications'
     | '/api/auth/google/callback'
+    | '/api/notifications/$notificationId/read'
     | '/api/auth/google'
   id:
     | '__root__'
@@ -106,8 +152,12 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/notifications/read-all'
+    | '/api/notifications/unread-count'
     | '/api/users/$userId'
+    | '/api/notifications/'
     | '/api/auth/google/callback'
+    | '/api/notifications/$notificationId/read'
     | '/api/auth/google/'
   fileRoutesById: FileRoutesById
 }
@@ -116,8 +166,12 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApiMeRoute: typeof ApiMeRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiNotificationsReadAllRoute: typeof ApiNotificationsReadAllRoute
+  ApiNotificationsUnreadCountRoute: typeof ApiNotificationsUnreadCountRoute
   ApiUsersUserIdRoute: typeof ApiUsersUserIdRoute
+  ApiNotificationsIndexRoute: typeof ApiNotificationsIndexRoute
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
+  ApiNotificationsNotificationIdReadRoute: typeof ApiNotificationsNotificationIdReadRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
 }
 
@@ -151,6 +205,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/notifications/': {
+      id: '/api/notifications/'
+      path: '/api/notifications'
+      fullPath: '/api/notifications/'
+      preLoaderRoute: typeof ApiNotificationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notifications/read-all': {
+      id: '/api/notifications/read-all'
+      path: '/api/notifications/read-all'
+      fullPath: '/api/notifications/read-all'
+      preLoaderRoute: typeof ApiNotificationsReadAllRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notifications/unread-count': {
+      id: '/api/notifications/unread-count'
+      path: '/api/notifications/unread-count'
+      fullPath: '/api/notifications/unread-count'
+      preLoaderRoute: typeof ApiNotificationsUnreadCountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/users/$userId': {
       id: '/api/users/$userId'
       path: '/api/users/$userId'
@@ -172,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthGoogleCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/notifications/$notificationId/read': {
+      id: '/api/notifications/$notificationId/read'
+      path: '/api/notifications/$notificationId/read'
+      fullPath: '/api/notifications/$notificationId/read'
+      preLoaderRoute: typeof ApiNotificationsNotificationIdReadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -180,8 +262,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ApiMeRoute: ApiMeRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiNotificationsReadAllRoute: ApiNotificationsReadAllRoute,
+  ApiNotificationsUnreadCountRoute: ApiNotificationsUnreadCountRoute,
   ApiUsersUserIdRoute: ApiUsersUserIdRoute,
+  ApiNotificationsIndexRoute: ApiNotificationsIndexRoute,
   ApiAuthGoogleCallbackRoute: ApiAuthGoogleCallbackRoute,
+  ApiNotificationsNotificationIdReadRoute:
+    ApiNotificationsNotificationIdReadRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
 }
 export const routeTree = rootRouteImport

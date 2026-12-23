@@ -72,6 +72,40 @@ export const notificationRepository = {
       })
   },
 
+  async existsForRecipient(
+    executor: DbExecutor,
+    input: {
+      type: string
+      targetType: string
+      targetId: string
+      actorUserId: string
+      recipientUserId: string
+    },
+  ): Promise<boolean> {
+    const [notification] = await executor
+      .select({ notificationId: notifications.notificationId })
+      .from(notifications)
+      .innerJoin(
+        notificationsRecipients,
+        eq(
+          notificationsRecipients.notificationId,
+          notifications.notificationId,
+        ),
+      )
+      .where(
+        and(
+          eq(notifications.type, input.type),
+          eq(notifications.targetType, input.targetType),
+          eq(notifications.targetId, input.targetId),
+          eq(notifications.userId, input.actorUserId),
+          eq(notificationsRecipients.userId, input.recipientUserId),
+        ),
+      )
+      .limit(1)
+
+    return Boolean(notification)
+  },
+
   async listForRecipient(
     executor: DbExecutor,
     input: {

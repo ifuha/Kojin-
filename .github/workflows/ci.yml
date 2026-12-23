@@ -1,0 +1,68 @@
+# CI: 型検査・マイグレーション・ビルド。秘密は使わない(フォークからの PR でも安全に動く)。
+name: ci
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17 # compose.yaml に合わせる
+        env:
+          POSTGRES_USER: kojin
+          POSTGRES_PASSWORD: kojin
+          POSTGRES_DB: kojin
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kojin -d kojin"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.20.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: 型検査
+        run: |
+          pnpm exec void prepare
+          pnpm exec tsc --noEmit
+
+      - name: スキーマの変更にマイグレーションが付いているか
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain -- db)" ]; then
+            git status --short -- db
+            echo "::error::db/schema.ts の変更にマイグレーションがありません。pnpm db:generate を実行してコミットしてください"
+            exit 1
+          fi
+
+      # void は環境変数ではなく .env から接続先を読む。CI 専用の使い捨て DB
+      - name: 空の DB にマイグレーションを適用する
+        run: |
+          echo 'DATABASE_URL=postgresql://kojin:kojin@localhost:5432/kojin' > .env
+          pnpm db:migrate
+
+      - run: pnpm build

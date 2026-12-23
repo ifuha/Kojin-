@@ -187,7 +187,11 @@ export const notificationService = {
     return notificationRepository.countUnread(db, userId)
   },
 
-  async markAsRead(userId: string, notificationId: string): Promise<void> {
+  async updateReadStatus(
+    userId: string,
+    notificationId: string,
+    isRead: boolean,
+  ): Promise<void> {
     const recipient = await notificationRepository.findRecipient(
       db,
       userId,
@@ -202,10 +206,15 @@ export const notificationService = {
       )
     }
 
-    if (recipient.isRead) return
+    if (recipient.isRead === isRead) return
 
     await db.transaction(async (tx) => {
-      await notificationRepository.markAsRead(tx, userId, notificationId)
+      await notificationRepository.updateReadStatus(
+        tx,
+        userId,
+        notificationId,
+        isRead,
+      )
     })
   },
 

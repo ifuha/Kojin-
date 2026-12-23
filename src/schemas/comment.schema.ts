@@ -6,6 +6,7 @@ export const commentSchema = z.object({
   post_id: idSchema,
   user_id: idSchema,
   line: z.string().min(1),
+  target_line: z.number().int().min(1),
   created_at: timestampSchema,
 })
 
@@ -15,7 +16,7 @@ export const createCommentSchema = commentSchema.omit({
 })
 
 export const updateCommentSchema = commentSchema
-  .pick({ line: true })
+  .pick({ line: true, target_line: true })
   .partial()
 
 export type Comment = z.infer<typeof commentSchema>

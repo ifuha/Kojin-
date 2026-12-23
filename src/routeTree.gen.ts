@@ -13,13 +13,22 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ApiMeRouteImport } from './routes/api/me'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api/auth/logout'
+import { Route as ApiCommentsCommentIdRouteImport } from './routes/api/comments/$commentId'
 import { Route as ApiNotificationsIndexRouteImport } from './routes/api/notifications/index'
+import { Route as ApiNotificationsNotificationIdRouteImport } from './routes/api/notifications/$notificationId'
 import { Route as ApiNotificationsReadAllRouteImport } from './routes/api/notifications/read-all'
 import { Route as ApiNotificationsUnreadCountRouteImport } from './routes/api/notifications/unread-count'
 import { Route as ApiUsersUserIdRouteImport } from './routes/api/users/$userId'
 import { Route as ApiAuthGoogleIndexRouteImport } from './routes/api/auth/google/index'
 import { Route as ApiAuthGoogleCallbackRouteImport } from './routes/api/auth/google/callback'
-import { Route as ApiNotificationsNotificationIdReadRouteImport } from './routes/api/notifications/$notificationId/read'
+import { Route as ApiPostsPostIdCommentsRouteImport } from './routes/api/posts/$postId/comments'
+import { Route as ApiPostsPostIdLikeRouteImport } from './routes/api/posts/$postId/like'
+import { Route as ApiPostsPostIdLikesRouteImport } from './routes/api/posts/$postId/likes'
+import { Route as ApiUsersUserIdFollowRouteImport } from './routes/api/users/$userId/follow'
+import { Route as ApiUsersUserIdFollowStatusRouteImport } from './routes/api/users/$userId/follow-status'
+import { Route as ApiUsersUserIdFollowersRouteImport } from './routes/api/users/$userId/followers'
+import { Route as ApiUsersUserIdFollowingRouteImport } from './routes/api/users/$userId/following'
+import { Route as ApiUsersMeLikesRouteImport } from './routes/api/users/me/likes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,11 +50,22 @@ const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
   path: '/api/auth/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCommentsCommentIdRoute = ApiCommentsCommentIdRouteImport.update({
+  id: '/api/comments/$commentId',
+  path: '/api/comments/$commentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiNotificationsIndexRoute = ApiNotificationsIndexRouteImport.update({
   id: '/api/notifications/',
   path: '/api/notifications/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNotificationsNotificationIdRoute =
+  ApiNotificationsNotificationIdRouteImport.update({
+    id: '/api/notifications/$notificationId',
+    path: '/api/notifications/$notificationId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiNotificationsReadAllRoute = ApiNotificationsReadAllRouteImport.update({
   id: '/api/notifications/read-all',
   path: '/api/notifications/read-all',
@@ -72,24 +92,68 @@ const ApiAuthGoogleCallbackRoute = ApiAuthGoogleCallbackRouteImport.update({
   path: '/api/auth/google/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiNotificationsNotificationIdReadRoute =
-  ApiNotificationsNotificationIdReadRouteImport.update({
-    id: '/api/notifications/$notificationId/read',
-    path: '/api/notifications/$notificationId/read',
-    getParentRoute: () => rootRouteImport,
+const ApiPostsPostIdCommentsRoute = ApiPostsPostIdCommentsRouteImport.update({
+  id: '/api/posts/$postId/comments',
+  path: '/api/posts/$postId/comments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPostsPostIdLikeRoute = ApiPostsPostIdLikeRouteImport.update({
+  id: '/api/posts/$postId/like',
+  path: '/api/posts/$postId/like',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPostsPostIdLikesRoute = ApiPostsPostIdLikesRouteImport.update({
+  id: '/api/posts/$postId/likes',
+  path: '/api/posts/$postId/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersUserIdFollowRoute = ApiUsersUserIdFollowRouteImport.update({
+  id: '/follow',
+  path: '/follow',
+  getParentRoute: () => ApiUsersUserIdRoute,
+} as any)
+const ApiUsersUserIdFollowStatusRoute =
+  ApiUsersUserIdFollowStatusRouteImport.update({
+    id: '/follow-status',
+    path: '/follow-status',
+    getParentRoute: () => ApiUsersUserIdRoute,
   } as any)
+const ApiUsersUserIdFollowersRoute = ApiUsersUserIdFollowersRouteImport.update({
+  id: '/followers',
+  path: '/followers',
+  getParentRoute: () => ApiUsersUserIdRoute,
+} as any)
+const ApiUsersUserIdFollowingRoute = ApiUsersUserIdFollowingRouteImport.update({
+  id: '/following',
+  path: '/following',
+  getParentRoute: () => ApiUsersUserIdRoute,
+} as any)
+const ApiUsersMeLikesRoute = ApiUsersMeLikesRouteImport.update({
+  id: '/api/users/me/likes',
+  path: '/api/users/me/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/notifications/$notificationId': typeof ApiNotificationsNotificationIdRoute
   '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
   '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/notifications/': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,12 +161,21 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/notifications/$notificationId': typeof ApiNotificationsNotificationIdRoute
   '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
   '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/notifications': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
   '/api/auth/google': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRoutesById {
@@ -111,12 +184,21 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
+  '/api/comments/$commentId': typeof ApiCommentsCommentIdRoute
+  '/api/notifications/$notificationId': typeof ApiNotificationsNotificationIdRoute
   '/api/notifications/read-all': typeof ApiNotificationsReadAllRoute
   '/api/notifications/unread-count': typeof ApiNotificationsUnreadCountRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/notifications/': typeof ApiNotificationsIndexRoute
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
-  '/api/notifications/$notificationId/read': typeof ApiNotificationsNotificationIdReadRoute
+  '/api/posts/$postId/comments': typeof ApiPostsPostIdCommentsRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
   '/api/auth/google/': typeof ApiAuthGoogleIndexRoute
 }
 export interface FileRouteTypes {
@@ -126,12 +208,21 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/comments/$commentId'
+    | '/api/notifications/$notificationId'
     | '/api/notifications/read-all'
     | '/api/notifications/unread-count'
     | '/api/users/$userId'
     | '/api/notifications/'
     | '/api/auth/google/callback'
-    | '/api/notifications/$notificationId/read'
+    | '/api/posts/$postId/comments'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
+    | '/api/users/me/likes'
     | '/api/auth/google/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -139,12 +230,21 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/comments/$commentId'
+    | '/api/notifications/$notificationId'
     | '/api/notifications/read-all'
     | '/api/notifications/unread-count'
     | '/api/users/$userId'
     | '/api/notifications'
     | '/api/auth/google/callback'
-    | '/api/notifications/$notificationId/read'
+    | '/api/posts/$postId/comments'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
+    | '/api/users/me/likes'
     | '/api/auth/google'
   id:
     | '__root__'
@@ -152,12 +252,21 @@ export interface FileRouteTypes {
     | '/about'
     | '/api/me'
     | '/api/auth/logout'
+    | '/api/comments/$commentId'
+    | '/api/notifications/$notificationId'
     | '/api/notifications/read-all'
     | '/api/notifications/unread-count'
     | '/api/users/$userId'
     | '/api/notifications/'
     | '/api/auth/google/callback'
-    | '/api/notifications/$notificationId/read'
+    | '/api/posts/$postId/comments'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
+    | '/api/users/me/likes'
     | '/api/auth/google/'
   fileRoutesById: FileRoutesById
 }
@@ -166,12 +275,17 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApiMeRoute: typeof ApiMeRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
+  ApiCommentsCommentIdRoute: typeof ApiCommentsCommentIdRoute
+  ApiNotificationsNotificationIdRoute: typeof ApiNotificationsNotificationIdRoute
   ApiNotificationsReadAllRoute: typeof ApiNotificationsReadAllRoute
   ApiNotificationsUnreadCountRoute: typeof ApiNotificationsUnreadCountRoute
-  ApiUsersUserIdRoute: typeof ApiUsersUserIdRoute
+  ApiUsersUserIdRoute: typeof ApiUsersUserIdRouteWithChildren
   ApiNotificationsIndexRoute: typeof ApiNotificationsIndexRoute
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
-  ApiNotificationsNotificationIdReadRoute: typeof ApiNotificationsNotificationIdReadRoute
+  ApiPostsPostIdCommentsRoute: typeof ApiPostsPostIdCommentsRoute
+  ApiPostsPostIdLikeRoute: typeof ApiPostsPostIdLikeRoute
+  ApiPostsPostIdLikesRoute: typeof ApiPostsPostIdLikesRoute
+  ApiUsersMeLikesRoute: typeof ApiUsersMeLikesRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
 }
 
@@ -205,11 +319,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/comments/$commentId': {
+      id: '/api/comments/$commentId'
+      path: '/api/comments/$commentId'
+      fullPath: '/api/comments/$commentId'
+      preLoaderRoute: typeof ApiCommentsCommentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/notifications/': {
       id: '/api/notifications/'
       path: '/api/notifications'
       fullPath: '/api/notifications/'
       preLoaderRoute: typeof ApiNotificationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notifications/$notificationId': {
+      id: '/api/notifications/$notificationId'
+      path: '/api/notifications/$notificationId'
+      fullPath: '/api/notifications/$notificationId'
+      preLoaderRoute: typeof ApiNotificationsNotificationIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/notifications/read-all': {
@@ -247,28 +375,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthGoogleCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/notifications/$notificationId/read': {
-      id: '/api/notifications/$notificationId/read'
-      path: '/api/notifications/$notificationId/read'
-      fullPath: '/api/notifications/$notificationId/read'
-      preLoaderRoute: typeof ApiNotificationsNotificationIdReadRouteImport
+    '/api/posts/$postId/comments': {
+      id: '/api/posts/$postId/comments'
+      path: '/api/posts/$postId/comments'
+      fullPath: '/api/posts/$postId/comments'
+      preLoaderRoute: typeof ApiPostsPostIdCommentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/posts/$postId/like': {
+      id: '/api/posts/$postId/like'
+      path: '/api/posts/$postId/like'
+      fullPath: '/api/posts/$postId/like'
+      preLoaderRoute: typeof ApiPostsPostIdLikeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/posts/$postId/likes': {
+      id: '/api/posts/$postId/likes'
+      path: '/api/posts/$postId/likes'
+      fullPath: '/api/posts/$postId/likes'
+      preLoaderRoute: typeof ApiPostsPostIdLikesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/$userId/follow': {
+      id: '/api/users/$userId/follow'
+      path: '/follow'
+      fullPath: '/api/users/$userId/follow'
+      preLoaderRoute: typeof ApiUsersUserIdFollowRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
+    }
+    '/api/users/$userId/follow-status': {
+      id: '/api/users/$userId/follow-status'
+      path: '/follow-status'
+      fullPath: '/api/users/$userId/follow-status'
+      preLoaderRoute: typeof ApiUsersUserIdFollowStatusRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
+    }
+    '/api/users/$userId/followers': {
+      id: '/api/users/$userId/followers'
+      path: '/followers'
+      fullPath: '/api/users/$userId/followers'
+      preLoaderRoute: typeof ApiUsersUserIdFollowersRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
+    }
+    '/api/users/$userId/following': {
+      id: '/api/users/$userId/following'
+      path: '/following'
+      fullPath: '/api/users/$userId/following'
+      preLoaderRoute: typeof ApiUsersUserIdFollowingRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
+    }
+    '/api/users/me/likes': {
+      id: '/api/users/me/likes'
+      path: '/api/users/me/likes'
+      fullPath: '/api/users/me/likes'
+      preLoaderRoute: typeof ApiUsersMeLikesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
+
+interface ApiUsersUserIdRouteChildren {
+  ApiUsersUserIdFollowRoute: typeof ApiUsersUserIdFollowRoute
+  ApiUsersUserIdFollowStatusRoute: typeof ApiUsersUserIdFollowStatusRoute
+  ApiUsersUserIdFollowersRoute: typeof ApiUsersUserIdFollowersRoute
+  ApiUsersUserIdFollowingRoute: typeof ApiUsersUserIdFollowingRoute
+}
+
+const ApiUsersUserIdRouteChildren: ApiUsersUserIdRouteChildren = {
+  ApiUsersUserIdFollowRoute: ApiUsersUserIdFollowRoute,
+  ApiUsersUserIdFollowStatusRoute: ApiUsersUserIdFollowStatusRoute,
+  ApiUsersUserIdFollowersRoute: ApiUsersUserIdFollowersRoute,
+  ApiUsersUserIdFollowingRoute: ApiUsersUserIdFollowingRoute,
+}
+
+const ApiUsersUserIdRouteWithChildren = ApiUsersUserIdRoute._addFileChildren(
+  ApiUsersUserIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApiMeRoute: ApiMeRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
+  ApiCommentsCommentIdRoute: ApiCommentsCommentIdRoute,
+  ApiNotificationsNotificationIdRoute: ApiNotificationsNotificationIdRoute,
   ApiNotificationsReadAllRoute: ApiNotificationsReadAllRoute,
   ApiNotificationsUnreadCountRoute: ApiNotificationsUnreadCountRoute,
-  ApiUsersUserIdRoute: ApiUsersUserIdRoute,
+  ApiUsersUserIdRoute: ApiUsersUserIdRouteWithChildren,
   ApiNotificationsIndexRoute: ApiNotificationsIndexRoute,
   ApiAuthGoogleCallbackRoute: ApiAuthGoogleCallbackRoute,
-  ApiNotificationsNotificationIdReadRoute:
-    ApiNotificationsNotificationIdReadRoute,
+  ApiPostsPostIdCommentsRoute: ApiPostsPostIdCommentsRoute,
+  ApiPostsPostIdLikeRoute: ApiPostsPostIdLikeRoute,
+  ApiPostsPostIdLikesRoute: ApiPostsPostIdLikesRoute,
+  ApiUsersMeLikesRoute: ApiUsersMeLikesRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
 }
 export const routeTree = rootRouteImport

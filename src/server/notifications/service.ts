@@ -158,7 +158,7 @@ export const notificationService = {
       items,
       next_cursor:
         hasMore && last
-          ? encodeCursor(last.recipientCreatedAt, last.recipientId)
+          ? encodeCursor(last.cursorCreatedAt, last.recipientId)
           : null,
     }
   },

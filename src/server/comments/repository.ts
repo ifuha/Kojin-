@@ -12,6 +12,7 @@ export type CommentWithUserRow = {
   userName: string
   profile: string | null
   avatarUrl: string | null
+  cursorCreatedAt: string
 }
 
 export const commentRepository = {
@@ -42,6 +43,7 @@ export const commentRepository = {
         userName: users.userName,
         profile: users.profile,
         avatarUrl: users.avatarUrl,
+        cursorCreatedAt: sql<string>`to_char(${comments.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(comments)
       .innerJoin(users, eq(users.userId, comments.userId))
@@ -96,7 +98,7 @@ export const commentRepository = {
 
     if (cursor) {
       conditions.push(
-        sql`(${comments.createdAt}, ${comments.commentId}) < (${cursor.createdAt.toISOString()}::timestamptz, ${cursor.id}::uuid)`,
+        sql`(${comments.createdAt}, ${comments.commentId}) < (${cursor.createdAt}::timestamptz, ${cursor.id}::uuid)`,
       )
     }
 
@@ -110,6 +112,7 @@ export const commentRepository = {
         userName: users.userName,
         profile: users.profile,
         avatarUrl: users.avatarUrl,
+        cursorCreatedAt: sql<string>`to_char(${comments.createdAt} AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
       })
       .from(comments)
       .innerJoin(users, eq(users.userId, comments.userId))

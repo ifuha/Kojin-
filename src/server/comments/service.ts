@@ -32,14 +32,15 @@ function toCommentPage(
   limit: number,
 ): CommentPage {
   const hasMore = rows.length > limit
-  const items = rows.slice(0, limit).map(toCommentWithUser)
-  const last = items.at(-1)
+  const pageRows = rows.slice(0, limit)
+  const items = pageRows.map(toCommentWithUser)
+  const last = pageRows.at(-1)
 
   return {
     items,
     next_cursor:
       hasMore && last
-        ? encodeCursor(new Date(last.created_at), last.comment_id)
+        ? encodeCursor(last.cursorCreatedAt, last.commentId)
         : null,
   }
 }

@@ -1,0 +1,2 @@
+CREATE INDEX "likes_post_id_created_at_idx" ON "likes" USING btree ("post_id","created_at" DESC NULLS LAST,"like_id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "likes_user_id_created_at_idx" ON "likes" USING btree ("user_id","created_at" DESC NULLS LAST,"like_id" DESC NULLS LAST);

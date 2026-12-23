@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiPostsPostIdLikeRouteImport } from './routes/api/posts/$postId/like'
+import { Route as ApiPostsPostIdLikesRouteImport } from './routes/api/posts/$postId/likes'
+import { Route as ApiUsersMeLikesRouteImport } from './routes/api/users/me/likes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +25,74 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPostsPostIdLikeRoute = ApiPostsPostIdLikeRouteImport.update({
+  id: '/api/posts/$postId/like',
+  path: '/api/posts/$postId/like',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPostsPostIdLikesRoute = ApiPostsPostIdLikesRouteImport.update({
+  id: '/api/posts/$postId/likes',
+  path: '/api/posts/$postId/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersMeLikesRoute = ApiUsersMeLikesRouteImport.update({
+  id: '/api/users/me/likes',
+  path: '/api/users/me/likes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/posts/$postId/like': typeof ApiPostsPostIdLikeRoute
+  '/api/posts/$postId/likes': typeof ApiPostsPostIdLikesRoute
+  '/api/users/me/likes': typeof ApiUsersMeLikesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/me/likes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/me/likes'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/api/posts/$postId/like'
+    | '/api/posts/$postId/likes'
+    | '/api/users/me/likes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApiPostsPostIdLikeRoute: typeof ApiPostsPostIdLikeRoute
+  ApiPostsPostIdLikesRoute: typeof ApiPostsPostIdLikesRoute
+  ApiUsersMeLikesRoute: typeof ApiUsersMeLikesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +111,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/posts/$postId/like': {
+      id: '/api/posts/$postId/like'
+      path: '/api/posts/$postId/like'
+      fullPath: '/api/posts/$postId/like'
+      preLoaderRoute: typeof ApiPostsPostIdLikeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/posts/$postId/likes': {
+      id: '/api/posts/$postId/likes'
+      path: '/api/posts/$postId/likes'
+      fullPath: '/api/posts/$postId/likes'
+      preLoaderRoute: typeof ApiPostsPostIdLikesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/me/likes': {
+      id: '/api/users/me/likes'
+      path: '/api/users/me/likes'
+      fullPath: '/api/users/me/likes'
+      preLoaderRoute: typeof ApiUsersMeLikesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApiPostsPostIdLikeRoute: ApiPostsPostIdLikeRoute,
+  ApiPostsPostIdLikesRoute: ApiPostsPostIdLikesRoute,
+  ApiUsersMeLikesRoute: ApiUsersMeLikesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

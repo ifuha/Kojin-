@@ -15,6 +15,13 @@
       "when": 1797406747551,
       "tag": "0001_groovy_champions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797998301515,
+      "tag": "0002_like_indexes",
+      "breakpoints": true
     }
   ]
 }

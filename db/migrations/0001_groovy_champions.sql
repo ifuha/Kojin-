@@ -50,6 +50,7 @@ CREATE TABLE "posts" (
 );
 --> statement-breakpoint
 ALTER TABLE "users" DROP CONSTRAINT "users_email_unique";--> statement-breakpoint
+ALTER TABLE "users" DROP CONSTRAINT "users_pkey";--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "user_id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL;--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "user_name" text NOT NULL;--> statement-breakpoint
 ALTER TABLE "users" ADD COLUMN "profile" text;--> statement-breakpoint

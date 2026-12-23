@@ -1,3 +1,4 @@
+-- void:allow-destructive
 CREATE TABLE "comments" (
 	"comment_id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"post_id" uuid NOT NULL,

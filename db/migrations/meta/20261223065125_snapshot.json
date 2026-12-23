@@ -1,6 +1,6 @@
 {
-  "id": "938401b5-ecf2-4b5b-8f2a-86e7d0c8f002",
-  "prevId": "65ab83e1-1013-4dae-9016-d6f7eb9fb7fe",
+  "id": "eefb2381-f959-409b-ae24-b5ca1d2e0392",
+  "prevId": "52fc442a-a5c6-4cf6-959b-c53da6f4c317",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -141,6 +141,48 @@
             }
           ],
           "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "follows_followed_id_created_at_idx": {
+          "name": "follows_followed_id_created_at_idx",
+          "columns": [
+            {
+              "expression": "followed_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "follows_follower_id_created_at_idx": {
+          "name": "follows_follower_id_created_at_idx",
+          "columns": [
+            {
+              "expression": "follower_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}

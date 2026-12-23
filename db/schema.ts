@@ -53,6 +53,16 @@ export const follows = pgTable(
     uniqueIndex('follows_follower_followed_unique')
       .on(table.followerId, table.followedId),
 
+    index('follows_followed_id_created_at_idx').on(
+      table.followedId,
+      table.createdAt.desc(),
+    ),
+
+    index('follows_follower_id_created_at_idx').on(
+      table.followerId,
+      table.createdAt.desc(),
+    ),
+
     check(
       'follows_no_self_follow',
       sql`${table.followerId} <> ${table.followedId}`,

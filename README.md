@@ -22,6 +22,18 @@ Google OAuth のウェブアプリ用クライアントに
 - `POST /api/auth/logout` を同一オリジンから送るとセッションを終了する。
 - 保護する API ではサーバー側の `getCurrentUser(request.headers)` からアプリのユーザー ID を取得できる。
 
+## フォローAPI（#279）
+
+| メソッド | パス | 概要 |
+| --- | --- | --- |
+| `PUT` | `/api/users/{userId}/follow` | フォロー |
+| `DELETE` | `/api/users/{userId}/follow` | フォロー解除 |
+| `GET` | `/api/users/{userId}/follow-status` | フォロー状況 |
+| `GET` | `/api/users/{userId}/followers` | フォロワー一覧 |
+| `GET` | `/api/users/{userId}/following` | フォロー中一覧 |
+
+フォロー・フォロー解除は認証必須です。一覧・状況取得は未認証でも利用できます。
+
 ## マイグレーション
 
 1. `db/schema.ts` を変更したら `pnpm db:generate` を実行し、`db/migrations/` ごとコミットする。

@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApiUsersUserIdFollowRouteImport } from './routes/api/users/$userId/follow'
+import { Route as ApiUsersUserIdFollowStatusRouteImport } from './routes/api/users/$userId/follow-status'
+import { Route as ApiUsersUserIdFollowersRouteImport } from './routes/api/users/$userId/followers'
+import { Route as ApiUsersUserIdFollowingRouteImport } from './routes/api/users/$userId/following'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +26,87 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiUsersUserIdFollowRoute = ApiUsersUserIdFollowRouteImport.update({
+  id: '/api/users/$userId/follow',
+  path: '/api/users/$userId/follow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersUserIdFollowStatusRoute =
+  ApiUsersUserIdFollowStatusRouteImport.update({
+    id: '/api/users/$userId/follow-status',
+    path: '/api/users/$userId/follow-status',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiUsersUserIdFollowersRoute = ApiUsersUserIdFollowersRouteImport.update({
+  id: '/api/users/$userId/followers',
+  path: '/api/users/$userId/followers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersUserIdFollowingRoute = ApiUsersUserIdFollowingRouteImport.update({
+  id: '/api/users/$userId/following',
+  path: '/api/users/$userId/following',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
+  '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
+  '/api/users/$userId/followers': typeof ApiUsersUserIdFollowersRoute
+  '/api/users/$userId/following': typeof ApiUsersUserIdFollowingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/api/users/$userId/follow'
+    | '/api/users/$userId/follow-status'
+    | '/api/users/$userId/followers'
+    | '/api/users/$userId/following'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApiUsersUserIdFollowRoute: typeof ApiUsersUserIdFollowRoute
+  ApiUsersUserIdFollowStatusRoute: typeof ApiUsersUserIdFollowStatusRoute
+  ApiUsersUserIdFollowersRoute: typeof ApiUsersUserIdFollowersRoute
+  ApiUsersUserIdFollowingRoute: typeof ApiUsersUserIdFollowingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +125,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/users/$userId/follow': {
+      id: '/api/users/$userId/follow'
+      path: '/api/users/$userId/follow'
+      fullPath: '/api/users/$userId/follow'
+      preLoaderRoute: typeof ApiUsersUserIdFollowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/$userId/follow-status': {
+      id: '/api/users/$userId/follow-status'
+      path: '/api/users/$userId/follow-status'
+      fullPath: '/api/users/$userId/follow-status'
+      preLoaderRoute: typeof ApiUsersUserIdFollowStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/$userId/followers': {
+      id: '/api/users/$userId/followers'
+      path: '/api/users/$userId/followers'
+      fullPath: '/api/users/$userId/followers'
+      preLoaderRoute: typeof ApiUsersUserIdFollowersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/$userId/following': {
+      id: '/api/users/$userId/following'
+      path: '/api/users/$userId/following'
+      fullPath: '/api/users/$userId/following'
+      preLoaderRoute: typeof ApiUsersUserIdFollowingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApiUsersUserIdFollowRoute: ApiUsersUserIdFollowRoute,
+  ApiUsersUserIdFollowStatusRoute: ApiUsersUserIdFollowStatusRoute,
+  ApiUsersUserIdFollowersRoute: ApiUsersUserIdFollowersRoute,
+  ApiUsersUserIdFollowingRoute: ApiUsersUserIdFollowingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

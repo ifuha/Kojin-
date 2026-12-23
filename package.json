@@ -10,7 +10,7 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "preview": "vite preview",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "void db generate",
     "db:migrate": "void db migrate",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",

@@ -1,0 +1,57 @@
+# 本番 DB へのマイグレーション。手動実行のみ、main からだけ動く。
+# 必要なもの: Environment「production」のシークレット DATABASE_URL
+name: migrate
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "実行するには「migrate」と入力する"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: ${{ inputs.confirm == 'migrate' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.20.0
+      # 本番の秘密を扱うので、依存のキャッシュは使わない
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+
+      # void db migrate --remote は PostgreSQL に未対応のため、.env で本番に向ける。
+      # 適用記録は void deploy と同じ _void_migrations に残る。
+      - name: 接続先を設定する
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Environment「production」に DATABASE_URL が設定されていません"
+            exit 1
+          fi
+          (umask 077 && printf 'DATABASE_URL="%s"\n' "$DATABASE_URL" > .env)
+
+      - name: 適用前の状況
+        run: pnpm exec void db status
+      - name: マイグレーションを適用する
+        run: pnpm db:migrate
+      - name: 適用後の状況
+        run: pnpm exec void db status

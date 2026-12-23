@@ -17,6 +17,7 @@ function toCommentWithUser(row: CommentWithUserRow): CommentWithUser {
     post_id: row.postId,
     user_id: row.userId,
     line: row.line,
+    target_line: row.targetLine,
     created_at: row.createdAt.toISOString(),
     user: {
       user_id: row.userId,
@@ -71,6 +72,7 @@ export const commentService = {
     currentUserId: string,
     postId: string,
     line: string,
+    targetLine: number,
   ): Promise<CommentWithUser> {
     try {
       return await db.transaction(async (tx) => {
@@ -83,6 +85,7 @@ export const commentService = {
           postId,
           userId: currentUserId,
           line,
+          targetLine,
         })
 
         if (post.userId !== currentUserId) {
@@ -106,8 +109,12 @@ export const commentService = {
   async update(
     currentUserId: string,
     commentId: string,
-    line: string,
+    input: { line?: string; targetLine?: number },
   ): Promise<CommentWithUser> {
+    if (input.line === undefined && input.targetLine === undefined) {
+      throw new ApiError(400, 'VALIDATION_ERROR', '更新内容がありません')
+    }
+
     return db.transaction(async (tx) => {
       const comment = await commentRepository.findById(tx, commentId)
       if (!comment) {
@@ -117,7 +124,7 @@ export const commentService = {
         throw new ApiError(403, 'FORBIDDEN', 'このコメントを編集する権限がありません')
       }
 
-      await commentRepository.update(tx, commentId, line)
+      await commentRepository.update(tx, commentId, input)
       return getCommentWithUser(tx, commentId)
     })
   },

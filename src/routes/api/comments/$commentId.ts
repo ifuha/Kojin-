@@ -19,7 +19,10 @@ export const Route = createFileRoute('/api/comments/$commentId')({
           const result = await commentService.update(
             currentUser.userId,
             commentId,
-            body.line,
+            {
+              line: body.line,
+              targetLine: body.target_line,
+            },
           )
           return Response.json(result)
         }),

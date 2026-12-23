@@ -19,6 +19,7 @@ type CreateNotificationInput = {
   targetId: string
   actorUserId: string
   recipientUserIds: string[]
+  dedupeForRecipients?: boolean
 }
 
 function buildMessage(type: NotificationType, actorName: string): string {
@@ -43,9 +44,26 @@ async function createNotification(
   tx: DbTransaction,
   input: CreateNotificationInput,
 ): Promise<void> {
-  const recipientUserIds = [...new Set(input.recipientUserIds)].filter(
+  let recipientUserIds = [...new Set(input.recipientUserIds)].filter(
     (userId) => userId !== input.actorUserId,
   )
+
+  if (recipientUserIds.length === 0) return
+
+  if (input.dedupeForRecipients) {
+    const remainingRecipientUserIds: string[] = []
+    for (const recipientUserId of recipientUserIds) {
+      const exists = await notificationRepository.existsForRecipient(tx, {
+        type: input.type,
+        targetType: input.targetType,
+        targetId: input.targetId,
+        actorUserId: input.actorUserId,
+        recipientUserId,
+      })
+      if (!exists) remainingRecipientUserIds.push(recipientUserId)
+    }
+    recipientUserIds = remainingRecipientUserIds
+  }
 
   if (recipientUserIds.length === 0) return
 
@@ -82,9 +100,10 @@ export const notificationService = {
     await createNotification(tx, {
       type: 'follow',
       targetType: 'user',
-      targetId: input.recipientUserId,
+      targetId: input.actorUserId,
       actorUserId: input.actorUserId,
       recipientUserIds: [input.recipientUserId],
+      dedupeForRecipients: true,
     })
   },
 
@@ -98,6 +117,7 @@ export const notificationService = {
       targetId: input.postId,
       actorUserId: input.actorUserId,
       recipientUserIds: [input.recipientUserId],
+      dedupeForRecipients: true,
     })
   },
 

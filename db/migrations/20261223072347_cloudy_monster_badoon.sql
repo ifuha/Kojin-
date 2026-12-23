@@ -1,0 +1,1 @@
+ALTER TABLE "comments" ADD COLUMN "target_line" integer NOT NULL;

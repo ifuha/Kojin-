@@ -32,6 +32,7 @@ export const Route = createFileRoute('/api/posts/$postId/comments')({
             currentUser.userId,
             postId,
             body.line,
+            body.target_line,
           )
           return Response.json(result, { status: 201 })
         }),

@@ -10,19 +10,31 @@ export const commentIdParamsSchema = z.object({
   commentId: idSchema,
 })
 
+const targetLineSchema = z.number().int().min(1)
+
 export const createCommentBodySchema = z.object({
   line: z.string().trim().min(1).max(2000),
+  target_line: targetLineSchema,
 })
 
-export const updateCommentBodySchema = z.object({
-  line: z.string().trim().min(1).max(2000),
-})
+export const updateCommentBodySchema = z
+  .object({
+    line: z.string().trim().min(1).max(2000).optional(),
+    target_line: targetLineSchema.optional(),
+  })
+  .refine(
+    (body) => body.line !== undefined || body.target_line !== undefined,
+    {
+      message: 'line または target_line を指定してください',
+    },
+  )
 
 export const commentWithUserSchema = z.object({
   comment_id: idSchema,
   post_id: idSchema,
   user_id: idSchema,
   line: z.string(),
+  target_line: z.number().int().min(1),
   created_at: timestampSchema,
   user: userSummarySchema,
 })

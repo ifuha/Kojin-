@@ -8,6 +8,7 @@ import {
   boolean,
   uniqueIndex,
   index,
+  integer,
   check,
 } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
@@ -137,6 +138,8 @@ export const comments = pgTable(
       .references(() => users.userId, { onDelete: 'cascade' }),
 
     line: text('line').notNull(),
+
+    targetLine: integer('target_line').notNull(),
 
     createdAt: timestamp('created_at', {
       withTimezone: true,

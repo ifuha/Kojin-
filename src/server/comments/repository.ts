@@ -8,6 +8,7 @@ export type CommentWithUserRow = {
   postId: string
   userId: string
   line: string
+  targetLine: number
   createdAt: Date
   userName: string
   profile: string | null
@@ -39,6 +40,7 @@ export const commentRepository = {
         postId: comments.postId,
         userId: comments.userId,
         line: comments.line,
+        targetLine: comments.targetLine,
         createdAt: comments.createdAt,
         userName: users.userName,
         profile: users.profile,
@@ -55,7 +57,12 @@ export const commentRepository = {
 
   async insert(
     tx: DbTransaction,
-    input: { postId: string; userId: string; line: string },
+    input: {
+      postId: string
+      userId: string
+      line: string
+      targetLine: number
+    },
   ): Promise<Comment> {
     const [comment] = await tx
       .insert(comments)
@@ -63,6 +70,7 @@ export const commentRepository = {
         postId: input.postId,
         userId: input.userId,
         line: input.line,
+        targetLine: input.targetLine,
       })
       .returning()
 
@@ -76,11 +84,17 @@ export const commentRepository = {
   async update(
     tx: DbTransaction,
     commentId: string,
-    line: string,
+    input: { line?: string; targetLine?: number },
   ): Promise<void> {
+    const values: { line?: string; targetLine?: number } = {}
+    if (input.line !== undefined) values.line = input.line
+    if (input.targetLine !== undefined) values.targetLine = input.targetLine
+
+    if (Object.keys(values).length === 0) return
+
     await tx
       .update(comments)
-      .set({ line })
+      .set(values)
       .where(eq(comments.commentId, commentId))
   },
 
@@ -108,6 +122,7 @@ export const commentRepository = {
         postId: comments.postId,
         userId: comments.userId,
         line: comments.line,
+        targetLine: comments.targetLine,
         createdAt: comments.createdAt,
         userName: users.userName,
         profile: users.profile,

@@ -2,7 +2,7 @@ import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { and, eq } from 'drizzle-orm'
 
-import db from '../../../db'
+import { db } from 'void/db'
 import { authAccount, authSession, authUser, authVerification, users } from '../../../db/schema'
 
 const authPath = '/api/auth'
@@ -36,12 +36,14 @@ function createAuth() {
     }),
     account: {
       accountLinking: { enabled: false },
+      encryptOAuthTokens: true,
     },
     socialProviders: {
       google: {
         clientId: requiredEnv('GOOGLE_CLIENT_ID'),
         clientSecret: requiredEnv('GOOGLE_CLIENT_SECRET'),
         redirectURI: new URL(googleCallback, origin).href,
+        mapProfileToUser: (profile) => ({ name: profile.name || 'ユーザー' }),
       },
     },
     databaseHooks: {

@@ -1,0 +1,2 @@
+CREATE INDEX "notification_recipients_user_created_at_idx" ON "notifications_recipients" USING btree ("user_id","created_at" DESC NULLS LAST,"recipient_id" DESC NULLS LAST);--> statement-breakpoint
+CREATE INDEX "notification_recipients_user_is_read_created_at_idx" ON "notifications_recipients" USING btree ("user_id","is_read","created_at" DESC NULLS LAST,"recipient_id" DESC NULLS LAST);

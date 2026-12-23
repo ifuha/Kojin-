@@ -7,7 +7,7 @@ import { handleApiError } from '#/server/http/errors'
 export const Route = createFileRoute('/api/users/$userId/follow')({
   server: {
     handlers: {
-      POST: async ({ request, params }) =>
+      PUT: async ({ request, params }) =>
         handleApiError(async () => {
           const currentUser = await requireCurrentUser(request.headers)
           const { userId } = userIdParamsSchema.parse(params)

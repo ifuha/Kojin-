@@ -26,7 +26,7 @@ Google OAuth のウェブアプリ用クライアントに
 
 | メソッド | パス | 概要 |
 | --- | --- | --- |
-| `POST` | `/api/users/{userId}/follow` | フォロー |
+| `PUT` | `/api/users/{userId}/follow` | フォロー |
 | `DELETE` | `/api/users/{userId}/follow` | フォロー解除 |
 | `GET` | `/api/users/{userId}/follow-status` | フォロー状況 |
 | `GET` | `/api/users/{userId}/followers` | フォロワー一覧 |

@@ -57,25 +57,25 @@ const ApiAuthGoogleCallbackRoute = ApiAuthGoogleCallbackRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiUsersUserIdFollowRoute = ApiUsersUserIdFollowRouteImport.update({
-  id: '/api/users/$userId/follow',
-  path: '/api/users/$userId/follow',
-  getParentRoute: () => rootRouteImport,
+  id: '/follow',
+  path: '/follow',
+  getParentRoute: () => ApiUsersUserIdRoute,
 } as any)
 const ApiUsersUserIdFollowStatusRoute =
   ApiUsersUserIdFollowStatusRouteImport.update({
-    id: '/api/users/$userId/follow-status',
-    path: '/api/users/$userId/follow-status',
-    getParentRoute: () => rootRouteImport,
+    id: '/follow-status',
+    path: '/follow-status',
+    getParentRoute: () => ApiUsersUserIdRoute,
   } as any)
 const ApiUsersUserIdFollowersRoute = ApiUsersUserIdFollowersRouteImport.update({
-  id: '/api/users/$userId/followers',
-  path: '/api/users/$userId/followers',
-  getParentRoute: () => rootRouteImport,
+  id: '/followers',
+  path: '/followers',
+  getParentRoute: () => ApiUsersUserIdRoute,
 } as any)
 const ApiUsersUserIdFollowingRoute = ApiUsersUserIdFollowingRouteImport.update({
-  id: '/api/users/$userId/following',
-  path: '/api/users/$userId/following',
-  getParentRoute: () => rootRouteImport,
+  id: '/following',
+  path: '/following',
+  getParentRoute: () => ApiUsersUserIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -83,7 +83,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
   '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
@@ -96,7 +96,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
   '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
@@ -110,7 +110,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/api/me': typeof ApiMeRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
-  '/api/users/$userId': typeof ApiUsersUserIdRoute
+  '/api/users/$userId': typeof ApiUsersUserIdRouteWithChildren
   '/api/auth/google/callback': typeof ApiAuthGoogleCallbackRoute
   '/api/users/$userId/follow': typeof ApiUsersUserIdFollowRoute
   '/api/users/$userId/follow-status': typeof ApiUsersUserIdFollowStatusRoute
@@ -165,12 +165,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ApiMeRoute: typeof ApiMeRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
-  ApiUsersUserIdRoute: typeof ApiUsersUserIdRoute
+  ApiUsersUserIdRoute: typeof ApiUsersUserIdRouteWithChildren
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
-  ApiUsersUserIdFollowRoute: typeof ApiUsersUserIdFollowRoute
-  ApiUsersUserIdFollowStatusRoute: typeof ApiUsersUserIdFollowStatusRoute
-  ApiUsersUserIdFollowersRoute: typeof ApiUsersUserIdFollowersRoute
-  ApiUsersUserIdFollowingRoute: typeof ApiUsersUserIdFollowingRoute
   ApiAuthGoogleIndexRoute: typeof ApiAuthGoogleIndexRoute
 }
 
@@ -227,46 +223,60 @@ declare module '@tanstack/react-router' {
     }
     '/api/users/$userId/follow': {
       id: '/api/users/$userId/follow'
-      path: '/api/users/$userId/follow'
+      path: '/follow'
       fullPath: '/api/users/$userId/follow'
       preLoaderRoute: typeof ApiUsersUserIdFollowRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
     }
     '/api/users/$userId/follow-status': {
       id: '/api/users/$userId/follow-status'
-      path: '/api/users/$userId/follow-status'
+      path: '/follow-status'
       fullPath: '/api/users/$userId/follow-status'
       preLoaderRoute: typeof ApiUsersUserIdFollowStatusRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
     }
     '/api/users/$userId/followers': {
       id: '/api/users/$userId/followers'
-      path: '/api/users/$userId/followers'
+      path: '/followers'
       fullPath: '/api/users/$userId/followers'
       preLoaderRoute: typeof ApiUsersUserIdFollowersRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
     }
     '/api/users/$userId/following': {
       id: '/api/users/$userId/following'
-      path: '/api/users/$userId/following'
+      path: '/following'
       fullPath: '/api/users/$userId/following'
       preLoaderRoute: typeof ApiUsersUserIdFollowingRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof ApiUsersUserIdRoute
     }
   }
 }
+
+interface ApiUsersUserIdRouteChildren {
+  ApiUsersUserIdFollowRoute: typeof ApiUsersUserIdFollowRoute
+  ApiUsersUserIdFollowStatusRoute: typeof ApiUsersUserIdFollowStatusRoute
+  ApiUsersUserIdFollowersRoute: typeof ApiUsersUserIdFollowersRoute
+  ApiUsersUserIdFollowingRoute: typeof ApiUsersUserIdFollowingRoute
+}
+
+const ApiUsersUserIdRouteChildren: ApiUsersUserIdRouteChildren = {
+  ApiUsersUserIdFollowRoute: ApiUsersUserIdFollowRoute,
+  ApiUsersUserIdFollowStatusRoute: ApiUsersUserIdFollowStatusRoute,
+  ApiUsersUserIdFollowersRoute: ApiUsersUserIdFollowersRoute,
+  ApiUsersUserIdFollowingRoute: ApiUsersUserIdFollowingRoute,
+}
+
+const ApiUsersUserIdRouteWithChildren = ApiUsersUserIdRoute._addFileChildren(
+  ApiUsersUserIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ApiMeRoute: ApiMeRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
-  ApiUsersUserIdRoute: ApiUsersUserIdRoute,
+  ApiUsersUserIdRoute: ApiUsersUserIdRouteWithChildren,
   ApiAuthGoogleCallbackRoute: ApiAuthGoogleCallbackRoute,
-  ApiUsersUserIdFollowRoute: ApiUsersUserIdFollowRoute,
-  ApiUsersUserIdFollowStatusRoute: ApiUsersUserIdFollowStatusRoute,
-  ApiUsersUserIdFollowersRoute: ApiUsersUserIdFollowersRoute,
-  ApiUsersUserIdFollowingRoute: ApiUsersUserIdFollowingRoute,
   ApiAuthGoogleIndexRoute: ApiAuthGoogleIndexRoute,
 }
 export const routeTree = rootRouteImport

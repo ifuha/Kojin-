@@ -33,3 +33,12 @@ Google OAuth のウェブアプリ用クライアントに
 | `GET` | `/api/users/{userId}/following` | フォロー中一覧 |
 
 フォロー・フォロー解除は認証必須です。一覧・状況取得は未認証でも利用できます。
+
+## マイグレーション
+
+1. `db/schema.ts` を変更したら `pnpm db:generate` を実行し、`db/migrations/` ごとコミットする。
+   適用済みのファイルは変更・改名しない(ファイル名で適用済みかを判断しているため)。
+2. 列やテーブルを消す場合は、内容を確認してから SQL に `-- void:allow-destructive` の行を足す。
+3. PR を出すと CI が、型・マイグレーション漏れ・空の DB への適用・ビルドを検査する。
+4. 本番 DB には、`main` へのマージ後に Actions の `migrate` を手動で実行して適用する。
+   Environment「production」のシークレット `DATABASE_URL` が必要。
